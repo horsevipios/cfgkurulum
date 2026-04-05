@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HORSETHIEF IOS - Giriş Paneli</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d0d0d;
+            background-image: url('arkaplan.jpg'); 
+            background-attachment: fixed;
+            background-size: cover;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.92);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: #161616;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #ce1212;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(206, 18, 18, 0.2);
+        }
+
+        /* Giriş Ekranı */
+        #login-screen { display: block; }
+        #content-screen { display: none; }
+
+        h1 { color: #ce1212; text-transform: uppercase; margin-bottom: 20px; }
+        
+        .id-box {
+            background: #222;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px dashed #444;
+        }
+
+        .id-number {
+            font-size: 1.5rem;
+            color: #ce1212;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            background: #000;
+            border: 1px solid #ce1212;
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: block;
+            width: 85%;
+            margin: 10px auto;
+            padding: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            border: none;
+        }
+
+        .btn-red { background-color: #ce1212; color: white; }
+        .btn-outline { background: transparent; border: 2px solid #ce1212; color: #ce1212; }
+
+        /* İçerik Kısmı (Video ve Linkler) */
+        .video-card { background: #000; border: 1px solid #333; margin-bottom: 20px; padding: 10px; border-radius: 8px; }
+        video { width: 100%; border-radius: 5px; }
+        .info-box { text-align: left; background: #111; padding: 15px; border-left: 4px solid #ce1212; font-size: 0.9rem; }
+
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    
+    <div id="login-screen" class="container">
+        <h1>HORSETHIEF IOS</h1>
+        <p>Lütfen anahtarınızı girerek oturum açın.</p>
+        
+        <div class="id-box">
+            <div>Sizin ID Kodunuz:</div>
+            <div id="display-id" class="id-number">Yükleniyor...</div>
+        </div>
+
+        <input type="text" id="key-input" placeholder="Anahtarı Buraya Yazın">
+        
+        <button class="btn btn-red" onclick="checkKey()">OTURUM AÇ</button>
+        <a href="https://t.me/HORSETHIEF0" target="_blank" class="btn btn-outline">ANAHTAR ALMAK İÇİN TIKLA</a>
+    </div>
+
+    <div id="content-screen" class="container">
+        <h1>KURULUM PANELİ</h1>
+        
+        <div class="video-card">
+            <p>Video 1</p>
+            <video controls><source src="video1.mp4" type="video/mp4"></video>
+        </div>
+        <div class="video-card">
+            <p>Video 2</p>
+            <video controls><source src="video2.mp4" type="video/mp4"></video>
+        </div>
+        <div class="video-card">
+            <p>Video 3</p>
+            <video controls><source src="video3.mp4" type="video/mp4"></video>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; margin: 20px 0;">
+            <a href="https://armconverter.com" class="btn btn-red" target="_blank">ArmConverter Sitesine Gir</a>
+            <a href="deb1.deb" class="btn btn-outline" download>DEB Dosyası İndir</a>
+        </div>
+
+        <div class="info-box">
+            <h4>Adımlar:</h4>
+            <ol>
+                <li>Armconverter'a iOSGods ile giriş yapın.</li>
+                <li>Direct IPA'dan PUBG indirin.</li>
+                <li>E-Sign -> More Settings -> Ekle yolunu izleyerek DEB dosyasını kurun.</li>
+                <li>Dosyaları imzalayıp kurulumu bitirin.</li>
+            </ol>
+            <p style="color:#ce1212; font-weight:bold;">⚠️ Videoları dikkatle izleyin.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Sabitler (Senin Python formülünle aynı)
+    const a = 19;
+    const b = 43106;
+    const c = 54;
+    const d = 9865410;
+
+    // 1. Kullanıcı ID'sini oluştur veya hafızadan getir
+    let userID = localStorage.getItem('horsethief_id');
+    if (!userID) {
+        userID = Math.floor(Math.random() * 9000) + 1000; // 1000-9999 arası rastgele ID
+        localStorage.setItem('horsethief_id', userID);
+    }
+    document.getElementById('display-id').innerText = userID;
+
+    // 2. Anahtar Kontrol Fonksiyonu
+    function checkKey() {
+        const inputKey = document.getElementById('key-input').value;
+        
+        // Arka planda beklenen sonucu hesapla
+        const expectedKey = (parseInt(userID) * a) + (b * c) + d;
+
+        if (inputKey == expectedKey) {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('content-screen').style.display = 'block';
+        } else {
+            alert('Hatalı Anahtar! Lütfen t.me/HORSETHIEF0 üzerinden doğru anahtarı alın.');
+        }
+    }
+</script>
+
+</body>
+</html>
